@@ -95,15 +95,19 @@ function bouwDescriptionHtml(
 /* -------------------------------------------------------------------------- */
 
 async function wisCatalogus() {
-  // De account bevat ook de Pink by Moon-charms (andere winkel, zelfde
-  // eigenaar). Die categorie, haar items, variaties en foto's blijven staan.
+  // De account bevat ook de Pink by Moon-charms en de sieraden van Moon Jewels
+  // & More (andere winkels, zelfde eigenaar). Die categorieen, hun items,
+  // variaties en foto's blijven staan.
   const alle: { id?: string; type?: string; categoryData?: { name?: string }; itemData?: { categories?: { id?: string }[]; imageIds?: string[]; variations?: { id?: string }[] } }[] = [];
   const pagina = await client.catalog.list();
   for await (const obj of pagina) alle.push(obj as (typeof alle)[number]);
   const pinkCategorieen = new Set(
     alle
       .filter((o) => o.type === "CATEGORY")
-      .filter((o) => o.categoryData?.name === "Pink by Moon" || o.categoryData?.name?.startsWith("Pink: "))
+      .filter((o) => {
+        const naam = o.categoryData?.name ?? "";
+        return naam === "Pink by Moon" || naam === "Moon Jewels" || naam.startsWith("Pink: ") || naam.startsWith("Moon: ");
+      })
       .map((o) => o.id),
   );
   const behouden = new Set<string | undefined>(pinkCategorieen);
@@ -114,7 +118,7 @@ async function wisCatalogus() {
     for (const img of o.itemData?.imageIds ?? []) behouden.add(img);
   }
   const ids = alle.map((o) => o.id).filter((id): id is string => !!id && !behouden.has(id));
-  if (behouden.size > 0) console.log(`Pink by Moon blijft staan (${behouden.size} objecten).`);
+  if (behouden.size > 0) console.log(`Pink by Moon en Moon Jewels blijven staan (${behouden.size} objecten).`);
   if (ids.length === 0) {
     console.log("Catalogus is al leeg.");
     return;

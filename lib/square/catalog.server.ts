@@ -432,11 +432,13 @@ function catalogusbron(): Catalogusbron {
  */
 /**
  * De Square-account (Moonjewels and more) bevat ook artikelen van andere
- * winkels van dezelfde eigenaar, zoals de Pink by Moon-charms. Die horen niet
- * op UKM.sr: elk item in de categorie "Pink by Moon" (of een "Pink: ..."-
+ * winkels van dezelfde eigenaar: de Pink by Moon-charms en de sieraden van
+ * Moon Jewels & More. Die horen niet op UKM.sr: elk item in de categorie
+ * "Pink by Moon" of "Moon Jewels" (of een "Pink: ..."- of "Moon: ..."-
  * subcategorie) wordt hier weggelaten, voordat er voorraad wordt opgevraagd.
  */
-const ANDERE_WINKEL_CATEGORIE = "Pink by Moon";
+const ANDERE_WINKEL_CATEGORIEEN = ["Pink by Moon", "Moon Jewels"];
+const ANDERE_WINKEL_VOORVOEGSELS = ["Pink: ", "Moon: "];
 
 function zonderAndereWinkels(alle: RuwCatalogusObject[]): RuwCatalogusObject[] {
   const uitgesloten = new Set(
@@ -444,7 +446,7 @@ function zonderAndereWinkels(alle: RuwCatalogusObject[]): RuwCatalogusObject[] {
       .filter((o) => o.type === "CATEGORY")
       .filter((o) => {
         const naam = o.categoryData?.name ?? "";
-        return naam === ANDERE_WINKEL_CATEGORIE || naam.startsWith("Pink: ");
+        return ANDERE_WINKEL_CATEGORIEEN.includes(naam) || ANDERE_WINKEL_VOORVOEGSELS.some((v) => naam.startsWith(v));
       })
       .map((o) => o.id),
   );

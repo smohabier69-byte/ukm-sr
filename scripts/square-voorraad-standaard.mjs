@@ -2,8 +2,8 @@
  * Zet voorraadtelling aan voor elke UKM-variatie in Square die nog geen telling
  * heeft, met een standaardaantal (default 10) als startpunt. De eigenaar past de
  * aantallen daarna aan in het Square-dashboard. Variaties die al geteld worden
- * (bijv. uitverkocht = 0) blijven onaangeroerd. Pink by Moon-artikelen (andere
- * winkel, zelfde account) worden overgeslagen.
+ * (bijv. uitverkocht = 0) blijven onaangeroerd. Pink by Moon- en Moon Jewels-
+ * artikelen (andere winkels, zelfde account) worden overgeslagen.
  *
  *   node scripts/square-voorraad-standaard.mjs              (droog)
  *   node scripts/square-voorraad-standaard.mjs --echt [--aantal=10]
@@ -25,7 +25,8 @@ const client = new SquareClient({
 const pinkCategorieen = new Set();
 const items = [];
 for await (const o of await client.catalog.list({ types: "CATEGORY,ITEM" })) {
-  if (o.type === "CATEGORY" && (o.categoryData?.name === "Pink by Moon" || o.categoryData?.name?.startsWith("Pink: "))) pinkCategorieen.add(o.id);
+  const naam = o.categoryData?.name ?? "";
+  if (o.type === "CATEGORY" && (naam === "Pink by Moon" || naam === "Moon Jewels" || naam.startsWith("Pink: ") || naam.startsWith("Moon: "))) pinkCategorieen.add(o.id);
   if (o.type === "ITEM") items.push(o);
 }
 
