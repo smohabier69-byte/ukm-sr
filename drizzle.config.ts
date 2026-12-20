@@ -12,6 +12,7 @@ export default defineConfig({
   out: "./lib/db/migrations",
   dialect: "postgresql",
   dbCredentials: {
-    url: process.env.DATABASE_URL!,
+    url: process.env.CONTABO_DATABASE_URL!,
+    ssl: { ca: process.env.CONTABO_DATABASE_CA?.replace(/\\n/g, "\n"), rejectUnauthorized: true },
   },
 });

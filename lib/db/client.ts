@@ -1,14 +1,10 @@
 import "server-only";
-import { neon } from "@neondatabase/serverless";
-import { drizzle } from "drizzle-orm/neon-http";
+import { Pool } from "pg";
+import { drizzle } from "drizzle-orm/node-postgres";
+import { databasePoolConfig } from "./config.mjs";
 
 import * as schema from "./schema";
 
-/**
- * HTTP-driver, geen persistente connectie: past bij Vercel's serverless
- * functies, waar een pool-gebaseerde driver al snel het verbindingslimiet
- * van de database opsoupeert onder gelijktijdige aanvragen.
- */
-const sql = neon(process.env.DATABASE_URL!);
-
-export const db = drizzle(sql, { schema });
+// Small bounded pool per serverless worker. Production and previews use separate databases.
+const pool = new Pool(databasePoolConfig());
+export const db = drizzle(pool, { schema });

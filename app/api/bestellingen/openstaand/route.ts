@@ -18,7 +18,8 @@ export async function GET(request: Request) {
   const open = await db
     .select({ bestelnummer: bestellingen.bestelnummer, bericht: bestellingen.bericht })
     .from(bestellingen)
-    .where(and(isNull(bestellingen.afgeleverdOp), sql`${bestellingen.gegevens}->'bevestiging' IS NULL`))
+    .where(and(isNull(bestellingen.afgeleverdOp), sql`${bestellingen.gegevens}->'bevestiging' IS NULL`,
+      sql`NOT EXISTS (SELECT 1 FROM migration_dispatch_holds h WHERE h.reference = ${bestellingen.bestelnummer})`))
     .orderBy(asc(bestellingen.aangemaaktOp))
     .limit(10);
 
