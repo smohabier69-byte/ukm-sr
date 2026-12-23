@@ -94,6 +94,17 @@ export function SiteFooter() {
           <p>
             &copy; {new Date().getFullYear()} {bedrijf.naam}. Alle rechten voorbehouden.
           </p>
+          <p>
+            Website by{" "}
+            <a
+              href="https://vibecoders.sr"
+              target="_blank"
+              rel="noopener"
+              className="underline-offset-4 transition-colors hover:text-salie-700 hover:underline"
+            >
+              VibeCoders
+            </a>
+          </p>
         </div>
       </div>
     </footer>
