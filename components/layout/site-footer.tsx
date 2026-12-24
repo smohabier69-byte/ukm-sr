@@ -90,11 +90,12 @@ export function SiteFooter() {
 
         <Separator className="my-10" />
 
-        <div className="flex flex-col gap-5 text-xs text-inkt-zacht md:flex-row md:items-center md:justify-between">
+        <div className="text-xs text-inkt-zacht">
           <p>
             &copy; {new Date().getFullYear()} {bedrijf.naam}. Alle rechten voorbehouden.
-          </p>
-          <p>
+            <span aria-hidden="true" className="mx-2">
+              &middot;
+            </span>
             Website by{" "}
             <a
               href="https://vibecoders.sr"
